@@ -16,54 +16,35 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'E-Commerce Platform',
-    description: 'A full-stack MERN e-commerce platform with user authentication, product management, cart functionality, and payment integration.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Stripe'],
+    title: 'CivicSpot',
+    description: 'A full-stack web application that allows users to report societal issues by uploading images and videos, mapped geographically to raise awareness across regions with real-time updates.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Supabase', 'Google Maps API'],
     category: 'web',
-    github: '#',
-    live: '#',
+    github: 'https://github.com/Shreesh8',
     featured: true,
   },
   {
     title: 'AI Sentiment Analyzer',
-    description: 'Machine learning application that analyzes customer reviews and social media posts to determine sentiment and provide insights.',
-    tech: ['Python', 'TensorFlow', 'Flask', 'NLP', 'React'],
+    description: 'A machine learning application that analyzes user reviews and social media text to determine sentiment and generate actionable insights.',
+    tech: ['Python', 'TensorFlow', 'NLP', 'Flask', 'React'],
     category: 'data',
-    github: '#',
-    live: '#',
+    github: 'https://github.com/Shreesh8',
     featured: true,
   },
   {
-    title: 'Real-time Chat Application',
-    description: 'WebSocket-based chat application with private messaging, group chats, file sharing, and real-time notifications.',
-    tech: ['React', 'Socket.io', 'Node.js', 'MongoDB'],
-    category: 'web',
-    github: '#',
+    title: 'Video Object Detection System',
+    description: 'A computer vision project that detects and tracks objects in video streams, optimized for performance and real-world use cases.',
+    tech: ['Python', 'OpenCV', 'Deep Learning', 'YOLO'],
+    category: 'data',
+    github: 'https://github.com/Shreesh8',
     featured: true,
   },
   {
-    title: 'Stock Price Predictor',
-    description: 'LSTM neural network model that predicts stock prices based on historical data with interactive visualization dashboard.',
-    tech: ['Python', 'Keras', 'Pandas', 'Plotly', 'Streamlit'],
+    title: 'Data Extractor & Automation Tool',
+    description: 'A data extraction system designed to collect, clean, and structure data from multiple sources, enabling efficient analysis and downstream processing.',
+    tech: ['Python', 'Pandas', 'Web Scraping', 'APIs', 'Automation'],
     category: 'data',
-    github: '#',
-    featured: false,
-  },
-  {
-    title: 'Task Management System',
-    description: 'Collaborative project management tool with Kanban boards, task assignments, deadlines, and team analytics.',
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
-    category: 'web',
-    github: '#',
-    live: '#',
-    featured: false,
-  },
-  {
-    title: 'Customer Churn Analysis',
-    description: 'Data analysis and ML model to predict customer churn with actionable insights and interactive reporting dashboard.',
-    tech: ['Python', 'Scikit-learn', 'Pandas', 'Tableau'],
-    category: 'data',
-    github: '#',
+    github: 'https://github.com/Shreesh8',
     featured: false,
   },
 ];
@@ -209,7 +190,9 @@ export default function Projects() {
           className="text-center mt-12"
         >
           <motion.a
-            href="#"
+            href="https://github.com/Shreesh8"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-2 text-primary hover:underline"
