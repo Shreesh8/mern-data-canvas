@@ -56,15 +56,15 @@ export default function Contact() {
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'your.email@example.com', href: 'mailto:your.email@example.com' },
-    { icon: Phone, label: 'Phone', value: '+91 XXXXX XXXXX', href: 'tel:+91XXXXXXXXXX' },
-    { icon: MapPin, label: 'Location', value: 'Your City, India', href: '#' },
+    { icon: Mail, label: 'Email', value: 'dwivedishreesh8@gmail.com', href: 'mailto:dwivedishreesh8@gmail.com' },
+    { icon: Phone, label: 'Phone', value: '+91 94150 39944', href: 'tel:+919415039944' },
+    { icon: MapPin, label: 'Location', value: 'Ayodhya, Uttar Pradesh', href: '#' },
   ];
 
   const socialLinks = [
-    { icon: Github, label: 'GitHub', href: '#' },
-    { icon: Linkedin, label: 'LinkedIn', href: '#' },
-    { icon: Twitter, label: 'Twitter', href: '#' },
+    { icon: Github, label: 'GitHub', href: 'https://github.com/Shreesh8' },
+    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/shreesh-dwivedi-abb94222a/' },
+    { icon: Twitter, label: 'Twitter', href: 'https://x.com/dwivedishreesh8' },
   ];
 
   return (
