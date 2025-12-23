@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { ChevronDown, Download, Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import ParticleField from '../ParticleField';
 
@@ -122,6 +122,16 @@ export default function Hero() {
               className="px-8 py-3 glass-card border border-primary/30 text-primary font-semibold rounded-lg transition-all hover:border-primary/60"
             >
               Get In Touch
+            </motion.a>
+            <motion.a
+              href="/Shreesh_Resume.pdf"
+              download
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-3 glass-card border border-muted-foreground/30 text-muted-foreground font-semibold rounded-lg transition-all hover:border-primary/60 hover:text-primary flex items-center gap-2"
+            >
+              <Download size={18} />
+              Resume
             </motion.a>
           </motion.div>
 
