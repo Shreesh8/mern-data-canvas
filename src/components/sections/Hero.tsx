@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import ParticleField from '../ParticleField';
 
@@ -132,9 +132,10 @@ export default function Hero() {
             transition={{ delay: 1.1 }}
             className="flex items-center justify-center gap-6"
           >
-            {[
-              { icon: Github, href: '#', label: 'GitHub' },
-              { icon: Linkedin, href: '#', label: 'LinkedIn' },
+          {[
+              { icon: Github, href: 'https://github.com/Shreesh8', label: 'GitHub' },
+              { icon: Linkedin, href: 'https://www.linkedin.com/in/shreesh-dwivedi-abb94222a/', label: 'LinkedIn' },
+              { icon: Twitter, href: 'https://x.com/dwivedishreesh8', label: 'Twitter' },
               { icon: Mail, href: '#contact', label: 'Email' },
             ].map(({ icon: Icon, href, label }) => (
               <motion.a
