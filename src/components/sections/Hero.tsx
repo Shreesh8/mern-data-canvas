@@ -60,9 +60,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 neon-glow"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 neon-glow"
           >
-            Your Name
+            Shreesh Dwivedi
           </motion.h1>
 
           {/* Typing Effect */}
@@ -88,8 +88,8 @@ export default function Hero() {
             transition={{ delay: 0.7 }}
             className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-12"
           >
-            Final-year Computer Science student crafting scalable web applications 
-            and data-driven solutions that solve real-world problems.
+            Final-year B.Tech CSE student at VIT Bhopal University, building scalable 
+            full-stack applications and AI-driven solutions that solve real-world problems.
           </motion.p>
 
           {/* CTA Buttons */}

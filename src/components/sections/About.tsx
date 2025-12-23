@@ -4,10 +4,10 @@ import { useRef } from 'react';
 import { Code2, Database, Lightbulb, Rocket } from 'lucide-react';
 
 const highlights = [
-  { icon: Code2, label: 'CS Student', value: 'Final Year' },
+  { icon: Code2, label: 'University', value: 'VIT Bhopal' },
   { icon: Database, label: 'Projects', value: '10+' },
   { icon: Lightbulb, label: 'Technologies', value: '15+' },
-  { icon: Rocket, label: 'Focus', value: 'Full-Stack' },
+  { icon: Rocket, label: 'Batch', value: '2026' },
 ];
 
 export default function About() {
@@ -41,17 +41,17 @@ export default function About() {
           >
             <div className="glass-card p-8 space-y-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm a <span className="text-primary font-semibold">final-year Computer Science student</span> with 
-                hands-on experience in full-stack web development and data-driven applications.
+                I'm <span className="text-primary font-semibold">Shreesh Dwivedi</span>, a final-year Computer Science 
+                undergraduate at <span className="text-primary font-semibold">VIT Bhopal University</span>.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I've worked on real-world projects involving the <span className="text-primary font-semibold">MERN stack</span>, 
-                <span className="text-primary font-semibold"> AI-based solutions</span>, and interactive web platforms. 
-                I enjoy building scalable products that solve practical problems.
+                I have hands-on experience in <span className="text-primary font-semibold">full-stack web development</span>, 
+                data analysis, and <span className="text-primary font-semibold">AI-based applications</span>. I enjoy 
+                building scalable, real-world products using modern technologies.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, 
-                or diving deep into data science challenges.
+                I continuously work on improving my problem-solving and engineering skills through 
+                JavaScript, Python, and the MERN stack ecosystem.
               </p>
             </div>
 
@@ -62,7 +62,7 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-wrap gap-4"
             >
-              {['JavaScript', 'Python', 'React', 'Node.js', 'MongoDB', 'Machine Learning'].map((tech, index) => (
+              {['JavaScript', 'Python', 'React', 'Node.js', 'MongoDB', 'MERN Stack', 'AI/ML', 'Data Analysis'].map((tech, index) => (
                 <span
                   key={tech}
                   className="skill-badge"
