@@ -1,7 +1,15 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { Send, Mail, MapPin, Phone, Github, Linkedin, Twitter } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  Send,
+  Mail,
+  MapPin,
+  Phone,
+  Github,
+  Linkedin,
+  Twitter,
+} from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface FormData {
   name: string;
@@ -11,36 +19,50 @@ interface FormData {
 
 export default function Contact() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
-  
+
   const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
+    name: "",
+    email: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // TODO: Replace with actual form submission to backend
-    // This will be connected to Lovable Cloud once enabled
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      toast({
-        title: "Message sent!",
-        description: "Thanks for reaching out. I'll get back to you soon!",
-      });
-      
-      setFormData({ name: '', email: '', message: '' });
+      const res = await fetch(
+        "https://portfolio-backend-kfuv.onrender.com/send",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          }),
+        }
+      );
+      const data = await res.json();
+      if (data.ok) {
+        toast({
+          title: "Message sent!",
+          description: "Thanks for reaching out. I'll get back to you soon!",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        toast({
+          title: "Error",
+          description: data.error || "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
+      }
     } catch (error) {
       toast({
         title: "Error",
-        description: "Something went wrong. Please try again.",
+        description: "Network error. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -48,32 +70,56 @@ export default function Contact() {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }));
   };
 
   const contactInfo = [
-    { icon: Mail, label: 'Email', value: 'dwivedishreesh8@gmail.com', href: 'mailto:dwivedishreesh8@gmail.com' },
-    { icon: Phone, label: 'Phone', value: '+91 94150 39944', href: 'tel:+919415039944' },
-    { icon: MapPin, label: 'Location', value: 'Ayodhya, Uttar Pradesh', href: '#' },
+    {
+      icon: Mail,
+      label: "Email",
+      value: "dwivedishreesh8@gmail.com",
+      href: "mailto:dwivedishreesh8@gmail.com",
+    },
+    {
+      icon: Phone,
+      label: "Phone",
+      value: "+91 94150 39944",
+      href: "tel:+919415039944",
+    },
+    {
+      icon: MapPin,
+      label: "Location",
+      value: "Ayodhya, Uttar Pradesh",
+      href: "#",
+    },
   ];
 
   const socialLinks = [
-    { icon: Github, label: 'GitHub', href: 'https://github.com/Shreesh8' },
-    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/shreesh-dwivedi-abb94222a/' },
-    { icon: Twitter, label: 'Twitter', href: 'https://x.com/dwivedishreesh8' },
+    { icon: Github, label: "GitHub", href: "https://github.com/Shreesh8" },
+    {
+      icon: Linkedin,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/shreesh-dwivedi-abb94222a/",
+    },
+    { icon: Twitter, label: "Twitter", href: "https://x.com/dwivedishreesh8" },
   ];
 
   return (
     <section id="contact" className="py-24 md:py-32 relative">
       {/* Background decorations */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-primary/3 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-72 h-72 bg-primary/3 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10" ref={ref}>
+      <div
+        className="container mx-auto px-6 relative z-20 pointer-events-auto"
+        ref={ref}
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -100,8 +146,8 @@ export default function Contact() {
                 Let's work together
               </h3>
               <p className="text-muted-foreground mb-8">
-                I'm always open to discussing new projects, creative ideas, or opportunities 
-                to be part of your vision.
+                I'm always open to discussing new projects, creative ideas, or
+                opportunities to be part of your vision.
               </p>
 
               {/* Contact Details */}
@@ -117,8 +163,12 @@ export default function Contact() {
                       <info.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">{info.label}</p>
-                      <p className="text-foreground font-medium">{info.value}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {info.label}
+                      </p>
+                      <p className="text-foreground font-medium">
+                        {info.value}
+                      </p>
                     </div>
                   </motion.a>
                 ))}
@@ -151,9 +201,15 @@ export default function Contact() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <form onSubmit={handleSubmit} className="glass-card p-8 space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              className="glass-card p-8 space-y-6 pointer-events-auto"
+            >
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Your Name
                 </label>
                 <input
@@ -163,13 +219,18 @@ export default function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  disabled={false}
+                  readOnly={false}
+                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors pointer-events-auto z-30"
                   placeholder="John Doe"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Your Email
                 </label>
                 <input
@@ -179,13 +240,18 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  disabled={false}
+                  readOnly={false}
+                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors pointer-events-auto z-30"
                   placeholder="john@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Message
                 </label>
                 <textarea
@@ -194,8 +260,10 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   required
+                  disabled={false}
+                  readOnly={false}
                   rows={5}
-                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none pointer-events-auto z-30"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -205,13 +273,17 @@ export default function Contact() {
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-primary text-primary-foreground font-semibold rounded-lg neon-border flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:shadow-[0_0_30px_hsl(var(--neon-cyan)/0.5)]"
+                className="w-full py-4 bg-primary text-primary-foreground font-semibold rounded-lg neon-border flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover:shadow-[0_0_30px_hsl(var(--neon-cyan)/0.5)] pointer-events-auto z-30"
               >
                 {isSubmitting ? (
                   <>
                     <motion.div
                       animate={{ rotate: 360 }}
-                      transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+                      transition={{
+                        repeat: Infinity,
+                        duration: 1,
+                        ease: "linear",
+                      }}
                       className="w-5 h-5 border-2 border-primary-foreground border-t-transparent rounded-full"
                     />
                     Sending...

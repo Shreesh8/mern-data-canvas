@@ -1,6 +1,6 @@
-import { useRef, useMemo } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import * as THREE from 'three';
+import { useRef, useMemo } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
 
 function Particles({ count = 2000 }) {
   const mesh = useRef<THREE.Points>(null);
@@ -34,20 +34,21 @@ function Particles({ count = 2000 }) {
     if (!mesh.current) return;
 
     const time = state.clock.getElapsedTime();
-    const positions = mesh.current.geometry.attributes.position.array as Float32Array;
+    const positions = mesh.current.geometry.attributes.position
+      .array as Float32Array;
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      
+
       // Gentle floating motion
       positions[i3 + 1] += Math.sin(time * 0.5 + i * 0.01) * 0.002;
       positions[i3] += Math.cos(time * 0.3 + i * 0.02) * 0.001;
-      
+
       // Mouse interaction
       const dx = (mouse.current.x * viewport.width) / 2 - positions[i3];
       const dy = (mouse.current.y * viewport.height) / 2 - positions[i3 + 1];
       const dist = Math.sqrt(dx * dx + dy * dy);
-      
+
       if (dist < 3) {
         positions[i3] -= dx * 0.02;
         positions[i3 + 1] -= dy * 0.02;
@@ -64,8 +65,8 @@ function Particles({ count = 2000 }) {
     mouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
   };
 
-  if (typeof window !== 'undefined') {
-    window.addEventListener('mousemove', handlePointerMove);
+  if (typeof window !== "undefined") {
+    window.addEventListener("mousemove", handlePointerMove);
   }
 
   return (
@@ -101,13 +102,13 @@ function ConnectionLines({ count = 150 }) {
 
   const linePositions = useMemo(() => {
     const positions = new Float32Array(count * 6);
-    
+
     for (let i = 0; i < count; i++) {
       const i6 = i * 6;
       const x1 = (Math.random() - 0.5) * 25;
       const y1 = (Math.random() - 0.5) * 25;
       const z1 = (Math.random() - 0.5) * 10;
-      
+
       positions[i6] = x1;
       positions[i6 + 1] = y1;
       positions[i6 + 2] = z1;
@@ -147,7 +148,8 @@ export default function ParticleField() {
       <Canvas
         camera={{ position: [0, 0, 10], fov: 75 }}
         gl={{ antialias: true, alpha: true }}
-        style={{ background: 'transparent' }}
+        style={{ background: "transparent" }}
+        className="pointer-events-none"
       >
         <ambientLight intensity={0.5} />
         <Particles count={1500} />
